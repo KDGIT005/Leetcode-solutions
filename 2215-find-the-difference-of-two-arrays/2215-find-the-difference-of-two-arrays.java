@@ -20,6 +20,9 @@ class Solution {
                 list2.add(x);
             }
         }
-        return Arrays.asList(list1 , list2);
+        List<List<Integer>> ans = new ArrayList<>();
+        ans.add(list1);
+        ans.add(list2);
+        return ans;
     }
 }
