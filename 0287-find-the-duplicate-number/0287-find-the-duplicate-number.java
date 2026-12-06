@@ -1,22 +1,12 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        int low = 1, high = nums.length - 1;
-
-        while (low < high) {
-            int mid = low + (high - low) / 2;
-            int count = 0;
-
-            for (int num : nums) {
-                if (num <= mid) count++;
+        HashSet<Integer> map = new HashSet<>();
+        for(int i = 0; i<nums.length; i++){
+            if(map.contains(nums[i])){
+                return nums[i];
             }
-
-            if (count > mid) {
-                high = mid;
-            } else {
-                low = mid + 1;
-            }
+            map.add(nums[i]);
         }
-
-        return low;
+        return -1;
     }
 }
