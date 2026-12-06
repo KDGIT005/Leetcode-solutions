@@ -1,12 +1,22 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        HashSet<Integer> map = new HashSet<>();
-        for(int i = 0; i<nums.length; i++){
-            if(map.contains(nums[i])){
-                return nums[i];
-            }
-            map.add(nums[i]);
+        int slow = nums[0];
+        int fast = nums[0];
+
+        // Find the meeting point
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+
+        // Find the duplicate
+        slow = nums[0];
+
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[fast];
         }
-        return -1;
+
+        return slow;
     }
 }
